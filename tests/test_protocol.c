@@ -44,7 +44,7 @@ void test_encode_empty_payload() {
             output, 
             sizeof(output)
     );
-    print_buffer(output);
+    // print_buffer(output);
 
     assert(status == PROTOCOL_OK);
     assert(memcmp(output, expected, sizeof(expected))==0);
@@ -67,7 +67,7 @@ void test_encode_max_payload() {
             output, 
             sizeof(output)
     );
-    print_buffer(output);
+    // print_buffer(output);
     assert(status == PROTOCOL_OK);
     assert(memcmp(output, expected, PROTOCOL_HEADER_SIZE+2)==0);
     assert(memcmp(output+4, payload, sizeof(payload))==0);
@@ -132,6 +132,19 @@ void test_encode_too_small_buffer() {
     );
     assert(status == PROTOCOL_ERROR_BUFFER_TOO_SMALL);
 }
+void test_encode_incalid_message() {
+    uint8_t payload[] = {0x14, 0x23};
+    uint8_t output[64];
+
+    ProtocolStatus status = protocol_encode(
+            (MessageType)0xFF,
+            payload, 
+            sizeof(payload), 
+            output, 
+            sizeof(output)
+    );
+    assert(status == PROTOCOL_ERROR_INVALID_MESSAGE);
+}
 
 int main() {
     test_encode_single_byte_payload();
@@ -141,6 +154,7 @@ int main() {
     test_encode_null_buffer();
     test_encode_null_payload();
     test_encode_too_large_payload();
+    test_encode_incalid_message();
 
     printf("All tests passed!\n");
     return 0;
