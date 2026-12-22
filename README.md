@@ -18,6 +18,7 @@ Each packet consist of following fields:
 
 ### Supported messages types
 | VALUE | TYPE |
+| --- | --- |
 | 0x01 | Temperature |
 | 0x02 | Humidity |
 | 0x03 | Sensor data |
