@@ -12,3 +12,15 @@ target_include_directories(${PROJECT_NAME} PUBLIC
     include
 )
 
+
+enable_testing()
+
+add_executable(test_protocol
+    tests/test_protocol.c
+)
+
+target_link_libraries(test_protocol PRIVATE
+    BinaryProtocolParser
+)
+
+add_test(NAME ProtocolTests COMMAND test_protocol)
