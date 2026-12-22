@@ -16,10 +16,25 @@ typedef enum MessageType {
     MESSAGE_SENSOR_DATA = 0x03
 } MessageType;
 
+typedef enum ProtocolStatus {
+    PROTOCOL_OK,
+    PROTOCOL_ERROR_NULL_POINTER,
+    PROTOCOL_ERROR_INVALID_LENGTH,
+    PROTOCOL_ERROR_BUFFER_TOO_SMALL
+} ProtocolStatus;
+
 typedef struct Packet {
     MessageType type;
     size_t payload_size;
     uint8_t payload[PROTOCOL_MAX_PAYLOAD_SIZE];
 } Packet;
+
+ProtocolStatus protocol_encode(
+    MessageType type, 
+    const uint8_t * payload, 
+    size_t payload_size, 
+    uint8_t * output_buffer, 
+    size_t output_buffer_size
+    );
 
 #endif // !PROTOCOL_H
