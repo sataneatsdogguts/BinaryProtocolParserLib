@@ -1,2 +1,0 @@
-/usr/sbin/ar qc libBinaryProtocolParser.a CMakeFiles/BinaryProtocolParser.dir/src/protocol.c.o
-/usr/sbin/ranlib libBinaryProtocolParser.a

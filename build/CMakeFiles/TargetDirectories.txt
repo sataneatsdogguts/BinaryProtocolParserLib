@@ -1,3 +1,0 @@
-/home/exmortis/Projects/BinaryProtocolParser/build/CMakeFiles/BinaryProtocolParser.dir
-/home/exmortis/Projects/BinaryProtocolParser/build/CMakeFiles/edit_cache.dir
-/home/exmortis/Projects/BinaryProtocolParser/build/CMakeFiles/rebuild_cache.dir
