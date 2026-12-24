@@ -21,7 +21,10 @@ typedef enum ProtocolStatus {
     PROTOCOL_ERROR_NULL_POINTER,
     PROTOCOL_ERROR_INVALID_LENGTH,
     PROTOCOL_ERROR_BUFFER_TOO_SMALL,
-    PROTOCOL_ERROR_INVALID_MESSAGE
+    PROTOCOL_ERROR_INVALID_MESSAGE,
+    PROTOCOL_ERROR_INVALID_CHECKSUM,
+    PROTOCOL_ERROR_INVALID_HEADER,
+    PROTOCOL_ERROR_INCOMPLETE_PACKET
 } ProtocolStatus;
 
 typedef struct Packet {
@@ -31,11 +34,18 @@ typedef struct Packet {
 } Packet;
 
 ProtocolStatus protocol_encode(
-    MessageType type, 
-    const uint8_t * payload, 
-    size_t payload_size, 
-    uint8_t * output_buffer, 
-    size_t output_buffer_size
-    );
+        MessageType type, 
+        const uint8_t * payload, 
+        size_t payload_size, 
+        uint8_t * output_buffer, 
+        size_t output_buffer_size
+);
+
+ProtocolStatus protocol_decode(
+        const uint8_t *input_buffer,
+        size_t input_buffer_size,
+        Packet *packet,
+        size_t *bytes_consumed
+);
 
 #endif // !PROTOCOL_H
